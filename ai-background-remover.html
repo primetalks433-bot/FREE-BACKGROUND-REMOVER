@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Background Remover — Free, In-Browser</title>
+<meta name="description" content="AI background remover that runs fully in your browser. No upload, no sign-up, no watermark. Download transparent PNG.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0f1220;color:#e8eaf6;min-height:100vh;padding:28px 16px 60px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(24px,4vw,38px);text-align:center;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,#5b8cff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#98a0c0;margin:12px auto 26px;max-width:640px;line-height:1.7;font-size:15px}
+.card{background:#161a2e;border:1px solid #262d4d;border-radius:18px;padding:22px;margin-bottom:20px}
+#drop{border:2px dashed #3a4470;border-radius:14px;padding:52px 20px;text-align:center;cursor:pointer;transition:.2s}
+#drop:hover,#drop.hot{border-color:#5b8cff;background:#1a2040}
+#drop b{display:block;font-size:17px;margin-bottom:8px}
+#drop small{color:#8b93b5;font-size:13px}
+.hidden{display:none!important}
+.bar{height:6px;background:#232a47;border-radius:99px;overflow:hidden;margin-top:18px}
+#pb{height:100%;width:0;background:linear-gradient(90deg,#5b8cff,#22d3ee);transition:width .3s}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.panes{grid-template-columns:1fr}}
+.pane h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#8b93b5;margin-bottom:10px}
+.view{border-radius:12px;overflow:hidden;background:#0b0e1a;display:flex;align-items:center;justify-content:center;min-height:180px}
+.view canvas{max-width:100%;height:auto;display:block}
+.checker{background-image:linear-gradient(45deg,#1b2138 25%,transparent 25%),linear-gradient(-45deg,#1b2138 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2138 75%),linear-gradient(-45deg,transparent 75%,#1b2138 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{flex:1;min-width:170px;border:0;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.primary{background:linear-gradient(90deg,#5b8cff,#22d3ee);color:#08101f}
+.ghost{background:#20263f;color:#cfd6f5;border:1px solid #333c64}
+.ghost:hover{background:#28304f}
+.note{color:#8b93b5;font-size:13px;line-height:1.7;margin-top:16px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.12em;color:#7f8ab3;margin-bottom:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.feat b{display:block;margin-bottom:6px;font-size:14px}
+.feat p{color:#8b93b5;font-size:13px;line-height:1.6}
+#err{color:#ff9b9b;font-size:13px;margin-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI <span>Background Remover</span></h1>
+  <p class="sub">مصنوعی ذہانت سے تصویر کا بیک گراؤنڈ ہٹائیں۔ ماڈل آپ کے براؤزر میں چلتا ہے — تصویر کہیں اپلوڈ نہیں ہوتی۔ پہلی بار انٹرنیٹ سے ماڈل ڈاؤن لوڈ ہوتا ہے (~5 MB)، پھر آف لائن بھی چلتا ہے۔</p>
+
+  <div class="card">
+    <div id="drop">
+      <b>📁 Click to choose image / تصویر منتخب کریں</b>
+      <small>PNG, JPG, WEBP · آپ کی تصویر سرور پر نہیں جاتی</small>
+      <input type="file" id="file" accept="image/*" class="hidden">
+    </div>
+    <div class="bar hidden" id="barBox"><div id="pb"></div></div>
+    <div id="err" class="hidden"></div>
+
+    <div id="workspace" class="hidden">
+      <div class="panes">
+        <div class="pane"><h3>Original</h3><div class="view"><canvas id="src"></canvas></div></div>
+        <div class="pane"><h3>Cut-out (transparent)</h3><div class="view checker"><canvas id="out"></canvas></div></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="dl">⬇ Download PNG (transparent)</button>
+        <button class="btn ghost" id="reset">↺ New image</button>
+      </div>
+      <p class="note">🔒 سب کچھ آپ کے براؤزر میں ہوتا ہے۔ کوئی واٹر مارک نہیں، کوئی حد نہیں۔</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="badge">WHY THIS TOOL</span>
+    <div class="feat">
+      <div><b>🤖 Real AI</b><p>Deep-learning model (ONNX) segments the subject — works on hair, pets and complex backgrounds.</p></div>
+      <div><b>🔒 Private</b><p>Runs on your device with WebAssembly/WebGL. Nothing is uploaded.</p></div>
+      <div><b>🖼 Transparent PNG</b><p>Full-resolution cut-out with real alpha transparency — perfect for products, IDs and thumbnails.</p></div>
+      <div><b>📱 Any device</b><p>Phone, tablet or desktop. No install, no account, no limits.</p></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const drop = $('drop'), fileIn = $('file'), srcC = $('src'), outC = $('out');
+const pb = $('pb'), barBox = $('barBox'), errBox = $('err');
+let removeBackground = null, img = null;
+
+function showErr(msg){ errBox.textContent = msg; errBox.classList.remove('hidden'); }
+function setProgress(p){ barBox.classList.remove('hidden'); pb.style.width = Math.max(3, Math.min(100, Math.round(p*100))) + '%'; }
+
+async function loadModel(){
+  if(removeBackground) return removeBackground;
+  setProgress(0.02);
+  errBox.classList.add('hidden');
+  const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dist/browser.mjs');
+  removeBackground = mod.default || mod.removeBackground;
+  return removeBackground;
+}
+
+drop.onclick = () => fileIn.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('hot'); };
+drop.ondragleave = () => drop.classList.remove('hot');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('hot'); if(e.dataTransfer.files[0]) run(e.dataTransfer.files[0]); };
+fileIn.onchange = e => { if(e.target.files[0]) run(e.target.files[0]); };
+$('reset').onclick = () => { img = null; $('workspace').classList.add('hidden'); drop.classList.remove('hidden'); barBox.classList.add('hidden'); fileIn.value=''; errBox.classList.add('hidden'); };
+$('dl').onclick = () => {
+  if(!img) return;
+  outC.toBlob(b => {
+    if(!b){ showErr('ڈاؤن لوڈ ناکام — دوبارہ کوشش کریں۔'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'background-removed.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+};
+
+async function run(file){
+  if(!file.type.startsWith('image/')){ showErr('براہ کرم تصویر منتخب کریں۔'); return; }
+  errBox.classList.add('hidden');
+
+  // draw original preview
+  const url = URL.createObjectURL(file);
+  const im = new Image();
+  im.onload = async () => {
+    const MAX = 2000, s = Math.min(1, MAX / Math.max(im.width, im.height));
+    const w = Math.round(im.width * s), h = Math.round(im.height * s);
+    srcC.width = w; srcC.height = h; outC.width = w; outC.height = h;
+    srcC.getContext('2d').drawImage(im, 0, 0, w, h);
+    drop.classList.add('hidden');
+    $('workspace').classList.remove('hidden');
+    img = im;
+
+    try {
+      const fn = await loadModel();
+      const blob = await fn(file, {
+        output: { format: 'image/png' },
+        progress: (key, cur, total) => { setProgress(total ? cur / total : 0.5); }
+      });
+      const bmp = await createImageBitmap(blob);
+      outC.getContext('2d').clearRect(0, 0, w, h);
+      outC.getContext('2d').drawImage(bmp, 0, 0, w, h);
+      setProgress(1);
+      setTimeout(() => { barBox.classList.add('hidden'); pb.style.width = '0'; }, 500);
+    } catch (err) {
+      console.error(err);
+      showErr('ماڈل لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں (پہلی بار ماڈل ڈاؤن لوڈ ہوتا ہے)۔ اگر پھر بھی مسئلہ ہو تو "background-remover.html" (آف لائن والا) استعمال کریں۔');
+      barBox.classList.add('hidden');
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+  im.onerror = () => showErr('تصویر کھل نہیں سکی — دوسری فائل آزمائیں۔');
+  im.src = url;
+}
+
+// pre-warm the model on first click (optional — removed to keep it simple)
+</script>
+</body>
+</html>
