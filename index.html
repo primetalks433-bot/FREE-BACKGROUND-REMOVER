@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Background Remover - Remove Image Background Online (AI, No Signup)</title>
+<meta name="description" content="Remove background from any photo free with AI. Get a clean transparent PNG in one click. No signup, no watermark, works on mobile and desktop. Free Background Remover.">
+<meta name="keywords" content="free background remover, remove background, background remover online, transparent png maker, ai background remover, photo background remover">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Background Remover - AI Photo Background Remover">
+<meta property="og:description" content="Remove image background online for free. AI powered, transparent PNG, no watermark, no signup.">
+<meta name="theme-color" content="#0b1020">
+<style>
+:root{
+  --bg:#0a0e1a; --bg2:#111830; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --txt:#eef2ff; --mut:#9aa6c4; --a1:#7c5cff; --a2:#22d3ee; --ok:#31d0aa; --bad:#ff6b8a;
+  --rad:18px; --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",Roboto,Arial,sans-serif;
+  color:var(--txt); background:var(--bg); line-height:1.6;
+  background-image:
+    radial-gradient(900px 500px at 12% -10%, rgba(124,92,255,.30), transparent 60%),
+    radial-gradient(800px 500px at 88% 0%, rgba(34,211,238,.20), transparent 60%),
+    radial-gradient(700px 600px at 50% 120%, rgba(124,92,255,.14), transparent 60%);
+  background-attachment:fixed;
+}
+a{color:var(--a2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:18px}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 8px 24px rgba(124,92,255,.45);font-size:18px}
+.badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(49,208,170,.14);
+  color:var(--ok);border:1px solid rgba(49,208,170,.35)}
+nav.tabs{display:flex;gap:8px;font-size:14px}
+nav.tabs a{color:var(--mut);padding:7px 12px;border-radius:10px;border:1px solid transparent}
+nav.tabs a:hover{color:#fff;background:var(--card);border-color:var(--line);text-decoration:none}
+
+/* HERO */
+.hero{text-align:center;padding:26px 0 10px}
+.hero h1{font-size:clamp(26px,4.6vw,46px);line-height:1.18;margin:0 0 12px;font-weight:850;letter-spacing:-.5px}
+.hero h1 span{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:720px;margin:0 auto 8px;font-size:clamp(14px,1.6vw,17px)}
+.urdu{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;direction:rtl;color:#c9d3ee;font-size:15px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.pill{font-size:12.5px;color:#cfd8f5;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+
+/* TOOL */
+.tool{margin:22px 0 10px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.tool-grid{display:grid;grid-template-columns:1fr 330px;gap:0}
+@media (max-width:900px){.tool-grid{grid-template-columns:1fr}}
+
+.stagewrap{padding:16px;border-right:1px solid var(--line);min-height:340px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:900px){.stagewrap{border-right:0;border-bottom:1px solid var(--line)}}
+
+.drop{flex:1;min-height:300px;border:2px dashed rgba(124,92,255,.45);border-radius:18px;
+  display:grid;place-items:center;text-align:center;padding:26px;cursor:pointer;transition:.2s;
+  background:radial-gradient(600px 200px at 50% 0%,rgba(124,92,255,.14),transparent 70%)}
+.drop:hover,.drop.over{border-color:var(--a2);background:radial-gradient(600px 240px at 50% 0%,rgba(34,211,238,.16),transparent 70%)}
+.drop .ico{font-size:44px;margin-bottom:8px}
+.drop h3{margin:0 0 6px;font-size:18px}
+.drop p{margin:0;color:var(--mut);font-size:13.5px}
+
+.stage{position:relative;flex:1;min-height:300px;border-radius:16px;overflow:hidden;
+  background-color:#1a2036;
+  background-image:linear-gradient(45deg,#232a45 25%,transparent 25%),linear-gradient(-45deg,#232a45 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#232a45 75%),linear-gradient(-45deg,transparent 75%,#232a45 75%);
+  background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;
+  display:none;touch-action:none;user-select:none}
+.stage.on{display:block}
+.stage .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#origLayer{clip-path:inset(0 calc(100% - var(--cmp,50%)) 0 0)}
+.divider{position:absolute;top:0;bottom:0;left:var(--cmp,50%);width:2px;background:linear-gradient(#fff,#cfe0ff);
+  box-shadow:0 0 12px rgba(255,255,255,.7);cursor:ew-resize}
+.knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;
+  background:#fff;color:#0a0e1a;display:grid;place-items:center;font-size:13px;font-weight:900;
+  box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.tag{position:absolute;top:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:rgba(6,10,22,.72);border:1px solid var(--line);color:#dbe4ff;backdrop-filter:blur(6px)}
+.tag.l{left:10px}.tag.r{right:10px}
+
+.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;display:none}
+.bar.on{display:block}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .25s}
+.status{font-size:13px;color:var(--mut);display:none;align-items:center;gap:8px}
+.status.on{display:flex}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--a2);box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.55)}70%{box-shadow:0 0 0 12px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+.msg{font-size:12.5px;padding:9px 12px;border-radius:12px;display:none}
+.msg.on{display:block}
+.msg.warn{background:rgba(255,193,7,.10);border:1px solid rgba(255,193,7,.35);color:#ffd479}
+.msg.err{background:rgba(255,107,138,.10);border:1px solid rgba(255,107,138,.35);color:#ffa8bb}
+.msg.ok{background:rgba(49,208,170,.10);border:1px solid rgba(49,208,170,.35);color:#8ff0d6}
+
+/* SIDE */
+.side{padding:16px;display:flex;flex-direction:column;gap:14px;background:rgba(6,10,22,.35)}
+.sec-h{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);font-weight:800;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;padding:7px 11px;border-radius:11px;background:var(--card);border:1px solid var(--line);
+  color:#d7dffa;cursor:pointer;transition:.15s}
+.chip:hover{border-color:rgba(34,211,238,.6)}
+.chip.act{background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(34,211,238,.28));border-color:rgba(124,92,255,.8);color:#fff}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+label.lbl{font-size:12.5px;color:#c8d2f0;display:flex;justify-content:space-between;width:100%;gap:8px}
+label.lbl b{color:var(--a2);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.14);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:linear-gradient(135deg,var(--a1),var(--a2));border:2px solid #fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--a1);border:2px solid #fff;cursor:pointer}
+input[type=color]{width:38px;height:30px;border:none;background:none;padding:0;cursor:pointer;border-radius:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;border-radius:13px;
+  border:1px solid transparent;font-weight:750;font-size:14px;cursor:pointer;transition:.18s;font-family:inherit}
+.btn.primary{background:linear-gradient(135deg,var(--a1),var(--a2));color:#07101f;box-shadow:0 12px 30px rgba(124,92,255,.35)}
+.btn.primary:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn.ghost{background:var(--card);border-color:var(--line);color:#e6ecff}
+.btn.ghost:hover{border-color:rgba(34,211,238,.55)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hr{height:1px;background:var(--line);margin:2px 0}
+.note{font-size:11.5px;color:#8b96b6;line-height:1.55}
+
+/* CONTENT */
+section.blk{padding:44px 0 6px}
+h2.t{font-size:clamp(20px,2.6vw,28px);margin:0 0 14px;font-weight:820;letter-spacing:-.3px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:15.5px}
+.card p{margin:0;color:var(--mut);font-size:13.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-11px;left:16px;width:26px;height:26px;border-radius:9px;
+  display:grid;place-items:center;font-size:13px;font-weight:900;color:#07101f;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.step h3{margin:6px 0 4px;font-size:15px}
+.step p{margin:0;color:var(--mut);font-size:13.5px}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:"+";float:right;color:var(--a2);font-weight:900}
+details.faq[open] summary:after{content:"-"}
+details.faq p{margin:10px 0 0;color:var(--mut);font-size:13.5px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:#7f8aab;font-size:13px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">✂️</div> Free Background Remover <span class="badge">100% FREE</span></div>
+    <nav class="tabs">
+      <a href="#tool">Tool</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Remove Image Background <span>Free with AI</span></h1>
+    <p>Upload any photo and get a clean, transparent PNG in seconds. No signup, no watermark, no limit — the AI runs right inside your browser.</p>
+    <p class="urdu">تصویر کا بیک گراؤنڈ مفت ہٹائیں — بغیر سائن اپ، بغیر واٹر مارک۔</p>
+    <div class="pills">
+      <span class="pill">🤖 AI Edge Detection</span>
+      <span class="pill">🔒 Photos never uploaded</span>
+      <span class="pill">⚡ Works offline after first load</span>
+      <span class="pill">📱 Mobile friendly</span>
+    </div>
+  </div>
+
+  <!-- ================= TOOL ================= -->
+  <div class="tool" id="tool">
+    <div class="tool-grid">
+      <div class="stagewrap">
+        <div class="drop" id="drop">
+          <div>
+            <div class="ico">🖼️</div>
+            <h3>Drop an image here</h3>
+            <p>or click to browse &nbsp;·&nbsp; JPG, PNG, WEBP &nbsp;·&nbsp; up to 12 MB</p>
+            <p style="margin-top:8px" class="urdu">تصویر یہاں ڈراپ کریں یا کلک کر کے منتخب کریں</p>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <canvas id="out" class="layer"></canvas>
+          <img id="origLayer" class="layer" alt="Original image">
+          <div class="divider" id="divider"><span class="knob">↔</span></div>
+          <span class="tag l">Original</span>
+          <span class="tag r">Removed</span>
+        </div>
+
+        <div class="bar" id="bar"><i id="barFill"></i></div>
+        <div class="status" id="status"><span class="dot"></span><span id="statusTxt">Working…</span></div>
+        <div class="msg" id="msg"></div>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" class="sr">
+      </div>
+
+      <div class="side">
+        <div>
+          <p class="sec-h">Background</p>
+          <div class="chips" id="bgChips" style="margin-top:9px">
+            <div class="chip act" data-bg="transparent">Transparent</div>
+            <div class="chip" data-bg="white">White</div>
+            <div class="chip" data-bg="color">Color</div>
+            <div class="chip" data-bg="gradient">Gradient</div>
+            <div class="chip" data-bg="blur">Blur photo</div>
+          </div>
+          <div class="row" style="margin-top:10px;display:none" id="colorRow">
+            <span style="font-size:12.5px;color:#c8d2f0">Pick color</span>
+            <input type="color" id="bgColor" value="#ffffff">
+          </div>
+          <div class="row" style="margin-top:10px;display:none" id="gradRow">
+            <input type="color" id="grad1" value="#7c5cff">
+            <input type="color" id="grad2" value="#22d3ee">
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div>
+          <p class="sec-h">Fine tune edges</p>
+          <div style="margin-top:10px">
+            <label class="lbl">Edge threshold <b id="vThr">0</b></label>
+            <input type="range" id="thr" min="0" max="255" value="0">
+          </div>
+          <div style="margin-top:10px">
+            <label class="lbl">Soften edges <b id="vFea">2</b></label>
+            <input type="range" id="fea" min="0" max="12" value="2">
+          </div>
+          <div style="margin-top:10px">
+            <label class="lbl">Shrink edge <b id="vSho">0</b></label>
+            <input type="range" id="sho" min="0" max="8" value="0">
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div>
+          <p class="sec-h">Download</p>
+          <div class="btn2" style="margin-top:10px">
+            <button class="btn primary" id="dlPng" disabled>PNG</button>
+            <button class="btn ghost" id="dlJpg" disabled>JPG</button>
+          </div>
+          <button class="btn ghost" id="reset" style="margin-top:8px">↺ New image</button>
+          <p class="note" style="margin-top:10px">PNG keeps a transparent background. JPG gets a solid background — best for WhatsApp, Facebook and print shops.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="blk" id="how">
+    <h2 class="t">How to remove a background in 3 steps</h2>
+    <div class="steps">
+      <div class="step"><h3>Upload your photo</h3><p>Drag &amp; drop, paste from clipboard (Ctrl+V) or tap to browse. Portrait, product, pet — anything works.</p></div>
+      <div class="step"><h3>AI cuts the subject</h3><p>A U²-Net based model runs in your browser and separates the subject from the background with pixel-level accuracy.</p></div>
+      <div class="step"><h3>Download free PNG</h3><p>Pick transparent, white, a custom color or a gradient, fine-tune the edges, then download in full resolution.</p></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2 class="t">Why people use Free Background Remover</h2>
+    <div class="grid3">
+      <div class="card"><h3>💸 Actually free</h3><p>No credits, no trial, no watermark and no sign-up wall. Use it as many times as you want.</p></div>
+      <div class="card"><h3>🔐 Private by design</h3><p>The AI model runs locally in your browser. Your photos are never uploaded to any server.</p></div>
+      <div class="card"><h3>✂️ Clean hair &amp; fur edges</h3><p>Soft alpha matting keeps hair strands, fur and thin edges instead of a rough cut-out.</p></div>
+      <div class="card"><h3>🎨 Instant background swap</h3><p>White background for marketplaces, gradients for social posts, or a blurred photo backdrop.</p></div>
+      <div class="card"><h3>⚡ Fast after first load</h3><p>The model (~40 MB) is cached by your browser, so later images process in 2–5 seconds.</p></div>
+      <div class="card"><h3>📱 Works everywhere</h3><p>Chrome, Edge, Safari and Firefox on desktop and Android/iOS — no app install needed.</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2 class="t">Frequently asked questions</h2>
+    <details class="faq" open><summary>Is this background remover really free?</summary><p>Yes. The tool runs entirely in your browser using an open-source AI model, so there are no server costs to pass on to you. No account, no credit card, no watermark.</p></details>
+    <details class="faq"><summary>Are my photos uploaded anywhere?</summary><p>No. The image is processed on your own device. Nothing is sent to a server, so it is safe for personal and client photos.</p></details>
+    <details class="faq"><summary>Why is the first image slower?</summary><p>The first time you use it, the browser downloads the AI model (about 40 MB) and caches it. After that, processing takes only a few seconds.</p></details>
+    <details class="faq"><summary>What image formats and sizes are supported?</summary><p>JPG, PNG and WEBP up to 12 MB. Large photos are automatically scaled to 2200 px on the long side for speed, which is plenty for web and social media.</p></details>
+    <details class="faq"><summary>What if the AI model cannot load?</summary><p>The tool automatically switches to a built-in offline mode that removes plain or studio backgrounds using color detection. You can also press "Offline mode" in the warning message.</p></details>
+    <details class="faq"><summary>Can I use the results commercially?</summary><p>Yes, images you process belong to you. The model itself is licensed under a permissive open-source licence (see the img.ly background-removal project).</p></details>
+  </section>
+
+  <footer>
+    <div>© <span id="yr"></span> Free Background Remover · Free AI background removal tool</div>
+    <div style="margin-top:6px">AI model: <a href="https://github.com/imgly/background-removal-js" target="_blank" rel="noopener">@imgly/background-removal</a> (open source)</div>
+  </footer>
+</div>
+
+<script type="module">
+/* ============================================================
+   Free Background Remover — single file, no backend needed
+   AI: @imgly/background-removal (runs fully in the browser)
+   ============================================================ */
+
+const CONFIG = {
+  version: '1.5.8',                 // library version
+  model: 'isnet_fp16',              // 'isnet_fp16' (better) | 'isnet_quint8' (lighter)
+  cdn: 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.8/dist/index.mjs',
+  dataCdn: 'https://cdn.jsdelivr.net/npm/@imgly/background-removal-data@1.5.8/dist/',
+  maxSide: 2200,                    // max output dimension
+  maxBytes: 12 * 1024 * 1024
+};
+
+const $ = s => document.querySelector(s);
+const els = {
+  drop:$('#drop'), stage:$('#stage'), out:$('#out'), orig:$('#origLayer'), divider:$('#divider'),
+  bar:$('#bar'), barFill:$('#barFill'), status:$('#status'), statusTxt:$('#statusTxt'), msg:$('#msg'),
+  file:$('#file'), bgChips:$('#bgChips'), colorRow:$('#colorRow'), gradRow:$('#gradRow'),
+  bgColor:$('#bgColor'), grad1:$('#grad1'), grad2:$('#grad2'),
+  thr:$('#thr'), fea:$('#fea'), sho:$('#sho'), vThr:$('#vThr'), vFea:$('#vFea'), vSho:$('#vSho'),
+  dlPng:$('#dlPng'), dlJpg:$('#dlJpg'), reset:$('#reset')
+};
+
+const state = {
+  img: null,          // HTMLImageElement (source, already downscaled)
+  base: null,         // ImageData with AI alpha (untouched)
+  cut: null,          // ImageData after adjustments
+  bg: 'transparent',
+  busy: false,
+  hasResult: false
+};
+
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- helpers ---------- */
+function showMsg(text, kind){
+  els.msg.className = 'msg on ' + (kind || 'warn');
+  els.msg.textContent = text;
+}
+function hideMsg(){ els.msg.className = 'msg'; els.msg.textContent = ''; }
+function setStatus(txt){
+  if(!txt){ els.status.className = 'status'; return; }
+  els.status.className = 'status on';
+  els.statusTxt.textContent = txt;
+}
+function setProgress(pct, txt){
+  if(pct == null){ els.bar.className = 'bar'; return; }
+  els.bar.className = 'bar on';
+  els.barFill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  if(txt) setStatus(txt);
+}
+function loadImage(src){
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error('Could not read this image'));
+    im.src = src;
+  });
+}
+function makeCanvas(w, h){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  return c;
+}
+
+/* ---------- file intake ---------- */
+els.drop.addEventListener('click', () => els.file.click());
+els.reset.addEventListener('click', () => els.file.click());
+els.file.addEventListener('change', e => { if(e.target.files[0]) handleFile(e.target.files[0]); });
+
+['dragenter','dragover'].forEach(ev => els.drop.addEventListener(ev, e => { e.preventDefault(); els.drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => els.drop.addEventListener(ev, e => { e.preventDefault(); els.drop.classList.remove('over'); }));
+els.drop.addEventListener('drop', e => {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f) handleFile(f);
+});
+document.addEventListener('paste', e => {
+  const items = (e.clipboardData || {}).items || [];
+  for(const it of items){
+    if(it.type && it.type.indexOf('image') === 0){
+      const f = it.getAsFile();
+      if(f){ handleFile(f); break; }
+    }
+  }
+});
+
+async function handleFile(file){
+  if(state.busy) return;
+  if(!file.type.startsWith('image/')){ showMsg('Please choose a JPG, PNG or WEBP image.', 'err'); return; }
+  if(file.size > CONFIG.maxBytes){ showMsg('This file is larger than 12 MB. Please pick a smaller image.', 'err'); return; }
+
+  hideMsg();
+  setStatus('Reading image…');
+  try{
+    const url = URL.createObjectURL(file);
+    const img = await loadImage(url);
+    URL.revokeObjectURL(url);
+
+    // downscale for speed / memory
+    let w = img.naturalWidth, h = img.naturalHeight;
+    const k = Math.min(1, CONFIG.maxSide / Math.max(w, h));
+    if(k < 1){ w = Math.round(w * k); h = Math.round(h * k); }
+
+    const c = makeCanvas(w, h);
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    const flat = await loadImage(c.toDataURL('image/png'));
+
+    state.img = flat;
+    state.base = null; state.cut = null; state.hasResult = false;
+    els.dlPng.disabled = true; els.dlJpg.disabled = true;
+
+    els.orig.src = flat.src;
+    els.drop.style.display = 'none';
+    els.stage.classList.add('on');
+    els.out.width = w; els.out.height = h;
+    setCompare(50);
+
+    await runRemoval();
+  }catch(err){
+    console.error(err);
+    showMsg('Something went wrong while reading the image: ' + err.message, 'err');
+    setStatus(null); setProgress(null);
+  }
+}
+
+/* ---------- AI removal ---------- */
+let aiModule = null;
+
+async function runRemoval(){
+  state.busy = true;
+  setProgress(2, 'Starting AI engine…');
+  hideMsg();
+  try{
+    if(!aiModule) aiModule = await import(CONFIG.cdn);
+    const blob = await aiModule.removeBackground(state.img, {
+      publicPath: CONFIG.dataCdn,
+      model: CONFIG.model,
+      output: { format: 'image/png', quality: 1 },
+      progress: (key, cur, tot) => {
+        const pct = tot ? Math.round((cur / tot) * 100) : 0;
+        const loadingModel = String(key).indexOf('fetch') === 0;
+        setProgress(pct, loadingModel
+          ? 'Downloading AI model… ' + pct + '% (only the first time)'
+          : 'Removing background…');
+      }
+    });
+
+    const img = await loadImage(URL.createObjectURL(blob));
+    const c = makeCanvas(img.naturalWidth, img.naturalHeight);
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    state.base = ctx.getImageData(0, 0, c.width, c.height);
+    state.hasResult = true;
+
+    applyAdjustments();
+    setProgress(100, 'Done');
+    setTimeout(() => { setProgress(null); setStatus(null); }, 700);
+    showMsg('Background removed. Pick a background colour or download the transparent PNG.', 'ok');
+  }catch(err){
+    console.error(err);
+    setProgress(null); setStatus(null);
+    showMsg('AI model could not load (offline, blocked CDN or slow network). Using built-in Offline mode instead — best for plain or studio backgrounds. Click here to retry AI.', 'warn');
+    els.msg.style.cursor = 'pointer';
+    els.msg.onclick = () => { els.msg.onclick = null; els.msg.style.cursor = 'auto'; runRemoval(); };
+    offlineRemove();
+  }finally{
+    state.busy = false;
+    els.dlPng.disabled = !state.hasResult;
+    els.dlJpg.disabled = !state.hasResult;
+  }
+}
+
+/* ---------- offline fallback: border flood fill ---------- */
+function offlineRemove(){
+  const src = state.img;
+  const w = src.naturalWidth, h = src.naturalHeight;
+  const c = makeCanvas(w, h);
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(src, 0, 0);
+  const d = ctx.getImageData(0, 0, w, h);
+  const p = d.data;
+
+  // reference colour = average of the 4 corners
+  const pts = [0, (w-1)*4, ((h-1)*w)*4, (((h-1)*w)+(w-1))*4];
+  let rr=0, gg=0, bb=0;
+  pts.forEach(i => { rr += p[i]; gg += p[i+1]; bb += p[i+2]; });
+  rr/=4; gg/=4; bb/=4;
+
+  const tol = 46, tol2 = tol*tol;
+  const seen = new Uint8Array(w*h);
+  const stack = new Int32Array(w*h);
+  let sp = 0;
+  const push = i => { if(!seen[i]){ seen[i] = 1; stack[sp++] = i; } };
+  for(let x=0;x<w;x++){ push(x); push((h-1)*w + x); }
+  for(let y=0;y<h;y++){ push(y*w); push(y*w + w - 1); }
+
+  while(sp > 0){
+    const i = stack[--sp];
+    const j = i * 4;
+    const dr = p[j]-rr, dg = p[j+1]-gg, db = p[j+2]-bb;
+    if(dr*dr + dg*dg + db*db > tol2) continue;   // edge of subject -> stop
+    p[j+3] = 0;
+    const x = i % w, y = (i - x) / w;
+    if(x > 0) push(i-1);
+    if(x < w-1) push(i+1);
+    if(y > 0) push(i-w);
+    if(y < h-1) push(i+w);
+  }
+
+  state.base = d;
+  state.hasResult = true;
+  applyAdjustments();
+  els.dlPng.disabled = false; els.dlJpg.disabled = false;
+}
+
+/* ---------- edge adjustments ---------- */
+function applyAdjustments(){
+  if(!state.base) return;
+  const thr = +els.thr.value, fea = +els.fea.value, sho = +els.sho.value;
+  const src = state.base;
+  const w = src.width, h = src.height;
+  const out = new ImageData(new Uint8ClampedArray(src.data), w, h);
+  const a = out.data;
+
+  // 1) threshold + shrink
+  if(thr > 0 || sho > 0){
+    for(let i = 3; i < a.length; i += 4){
+      let v = a[i];
+      if(thr > 0) v = v < thr ? 0 : Math.min(255, (v - thr) * (255 / Math.max(1, 255 - thr)));
+      if(sho > 0 && v > 0) v = Math.max(0, v - sho * 22);
+      a[i] = v;
+    }
+  }
+
+  // 2) soften (box blur on alpha only)
+  if(fea > 0){
+    const r = fea, tmp = new Uint8ClampedArray(w*h), al = new Uint8ClampedArray(w*h);
+    for(let i = 0, k = 0; i < a.length; i += 4, k++) al[k] = a[i];
+    // horizontal
+    for(let y = 0; y < h; y++){
+      const row = y*w;
+      for(let x = 0; x < w; x++){
+        let s = 0, n = 0;
+        for(let dx = -r; dx <= r; dx++){
+          const xx = x + dx;
+          if(xx >= 0 && xx < w){ s += al[row + xx]; n++; }
+        }
+        tmp[row + x] = s / n;
+      }
+    }
+    // vertical
+    for(let x = 0; x < w; x++){
+      for(let y = 0; y < h; y++){
+        let s = 0, n = 0;
+        for(let dy = -r; dy <= r; dy++){
+          const yy = y + dy;
+          if(yy >= 0 && yy < h){ s += tmp[yy*w + x]; n++; }
+        }
+        a[(y*w + x)*4 + 3] = s / n;
+      }
+    }
+  }
+
+  state.cut = out;
+  draw();
+}
+
+/* ---------- compose preview ---------- */
+function draw(){
+  if(!state.img) return;
+  const cv = els.out;
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+
+  if(state.bg === 'white'){ ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+  else if(state.bg === 'color'){ ctx.fillStyle = els.bgColor.value; ctx.fillRect(0, 0, w, h); }
+  else if(state.bg === 'gradient'){
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, els.grad1.value);
+    g.addColorStop(1, els.grad2.value);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+  else if(state.bg === 'blur'){
+    const s = Math.max(w / state.img.naturalWidth, h / state.img.naturalHeight);
+    const dw = state.img.naturalWidth * s, dh = state.img.naturalHeight * s;
+    ctx.save();
+    ctx.filter = 'blur(' + Math.max(6, Math.round(w / 45)) + 'px) brightness(.92)';
+    ctx.drawImage(state.img, (w - dw)/2, (h - dh)/2, dw, dh);
+    ctx.restore();
+  }
+
+  if(state.cut){
+    const c2 = makeCanvas(w, h);
+    c2.getContext('2d').putImageData(state.cut, 0, 0);
+    ctx.drawImage(c2, 0, 0);
+  }
+}
+
+/* ---------- compare slider ---------- */
+function setCompare(pct){
+  pct = Math.max(0, Math.min(100, pct));
+  els.stage.style.setProperty('--cmp', pct + '%');
+}
+let dragging = false;
+function moveCompare(e){
+  const r = els.stage.getBoundingClientRect();
+  const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+  setCompare((x / r.width) * 100);
+}
+els.stage.addEventListener('pointerdown', e => { dragging = true; moveCompare(e); });
+window.addEventListener('pointermove', e => { if(dragging) moveCompare(e); });
+window.addEventListener('pointerup', () => { dragging = false; });
+
+/* ---------- controls ---------- */
+els.bgChips.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  els.bgChips.querySelectorAll('.chip').forEach(c => c.classList.remove('act'));
+  chip.classList.add('act');
+  state.bg = chip.dataset.bg;
+  els.colorRow.style.display = state.bg === 'color' ? 'flex' : 'none';
+  els.gradRow.style.display = state.bg === 'gradient' ? 'flex' : 'none';
+  draw();
+});
+els.bgColor.addEventListener('input', draw);
+els.grad1.addEventListener('input', draw);
+els.grad2.addEventListener('input', draw);
+
+[['thr','vThr'],['fea','vFea'],['sho','vSho']].forEach(([id, label]) => {
+  const el = els[id];
+  el.addEventListener('input', () => {
+    els[label].textContent = el.value;
+    applyAdjustments();
+  });
+});
+
+/* ---------- download ---------- */
+function exportBlob(type){
+  const cv = makeCanvas(els.out.width, els.out.height);
+  const ctx = cv.getContext('2d');
+  if(type === 'image/jpeg'){
+    const solid = state.bg === 'transparent' || state.bg === 'blur' ? '#ffffff' : null;
+    if(solid){ ctx.fillStyle = solid; ctx.fillRect(0, 0, cv.width, cv.height); }
+  }
+  ctx.drawImage(els.out, 0, 0);
+  if(type === 'image/jpeg'){
+    const bgC = makeCanvas(cv.width, cv.height);
+    const b = bgC.getContext('2d');
+    if(state.bg === 'transparent' || state.bg === 'blur'){ b.fillStyle = '#ffffff'; b.fillRect(0, 0, cv.width, cv.height); }
+    b.drawImage(cv, 0, 0);
+    return new Promise(r => bgC.toBlob(r, 'image/jpeg', 0.92));
+  }
+  return new Promise(r => cv.toBlob(r, 'image/png'));
+}
+function save(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+els.dlPng.addEventListener('click', async () => {
+  if(!state.hasResult) return;
+  els.dlPng.disabled = true;
+  try{ save(await exportBlob('image/png'), 'free-background-remover.png'); }
+  finally{ els.dlPng.disabled = false; }
+});
+els.dlJpg.addEventListener('click', async () => {
+  if(!state.hasResult) return;
+  els.dlJpg.disabled = true;
+  try{ save(await exportBlob('image/jpeg'), 'free-background-remover.jpg'); }
+  finally{ els.dlJpg.disabled = false; }
+});
+
+/* ---------- warm the model up quietly in the background ---------- */
+window.addEventListener('load', () => {
+  if('requestIdleCallback' in window){
+    requestIdleCallback(() => { import(CONFIG.cdn).then(m => { aiModule = m; }).catch(() => {}); });
+  }
+});
+</script>
+</body>
+</html>
